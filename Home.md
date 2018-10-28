@@ -12,5 +12,7 @@ Check the README.md for general updates and release notes. This wiki is for now 
 * Qt Creator (latest release), with bundled mingw-32.
 * The QML/Assets directory has deliberately been omitted from the repository for licensing reasons (for now) since it contains Blizzard assets. If you are interested in contributing and do not want to see empty icons everywhere, contact me.
 
+For information regarding code style, see https://github.com/timhul/ClassicSim/wiki/Code-style
+
 
 
