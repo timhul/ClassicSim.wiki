@@ -2,6 +2,10 @@
 
 This is the Wiki page for a tool called "ClassicSim", a simulator for World of Warcraft Classic.
 
+# Release Roadmap
+
+Check the [[Release Roadmap|https://github.com/timhul/ClassicSim/wiki/Release-Roadmap]] for information regarding the scope of each major release. Alpha releases are released about every 2 weeks in between full releases. See README.md for more information about alpha releases.
+
 # README.md
 
 Check the README.md for general updates and release notes. This wiki is for now intended to contain contributor information.
