@@ -28,11 +28,11 @@ The following is a (rough) roadmap of the upcoming releases and expected content
 # v0.4
 
 * Full support for Feral Druid
-* Full support for Mage & Warlock, Balance Druid
+* Full support for Mage & Warlock
 
 # v0.5
 
-* Full support for Shadow Priest
+* Full support for Shadow/Disc Priest, Elemental Shaman, Balance Druid
 
 # v0.6
 
@@ -43,3 +43,4 @@ The following is a (rough) roadmap of the upcoming releases and expected content
 # v0.7
 
 * Healing, but in essentially spreadsheet form rather than simulation (breakdown of healing spells with ranks, mana efficiency, time to oom, etc.)
+* Holy Paladin, Holy/Disc Priest, Restoration Druid, Restoration Shaman
