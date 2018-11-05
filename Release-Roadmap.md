@@ -1,10 +1,10 @@
-The following is a rough roadmap of the upcoming *major* releases (not including alpha-releases) and its expected content. This page defines the scope of a release which is used to decide when a major release is complete (i.e. non-alpha release). Note that the further away releases are, the more likely release scope is changed.
+The following is a rough roadmap of the upcoming *major* releases and its expected content. This page defines the scope of a release which is used to decide when a major release is complete (i.e. non-alpha release). Note that the further away releases are, the more likely release scope is changed.
 
 # v0.1 (delta from v0.1-alpha-1)
 
 * Full sim
 * Stat weight and debuff statistics
-* Full support for Arms/Fury (Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
+* Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
 * Use-trinkets
 * Basic support for Rogue & Hunter (talent trees with generic or placeholder talents, some spells, Combat Dagger + MM rotations).
 
