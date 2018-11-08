@@ -2,10 +2,10 @@ The following is a rough roadmap of the upcoming *major* releases and its expect
 
 # v0.1 (delta from v0.1-alpha-1)
 
-* Full sim
-* Stat weight and debuff statistics
-* Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
-* Use-trinkets
+* (**_Released in v0.1-alpha-2 181108_**) Full sim
+* (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
+* (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
+* (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
 * Basic support for Rogue & Hunter (talent trees with generic or placeholder talents, some spells, Combat Dagger + MM rotations).
 
 # v0.2
