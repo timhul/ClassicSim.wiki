@@ -14,7 +14,7 @@ Check the [[Mechanics Details|https://github.com/timhul/ClassicSim/wiki/Mechanic
 
 * Windows is recommended
 * Qt Creator (latest release), with bundled mingw-32.
-* The QML/Assets directory has deliberately been omitted from the repository for licensing reasons (for now) since it contains Blizzard assets. If you are interested in contributing and do not want to see empty icons everywhere, contact me.
+* The QML/Assets directory has deliberately been omitted from the repository for licensing reasons (for now) since it contains Blizzard assets. If you are interested in contributing you will need this folder in order to be able to compile the project, contact me.
 
 For information regarding code style, see [[Code Style|https://github.com/timhul/ClassicSim/wiki/Code-style]]
 
