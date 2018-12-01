@@ -14,13 +14,13 @@ Implemented as:
 # Chance-on-hit Procs
 
 * Cannot proc recursively (a proc cannot *directly* trigger itself), e.g. the Nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
-* In general procs cannot trigger other procs, e.g. the Nature damage proc on Misplaced Servo Arm cannot trigger Hand of Justice. There is an exception at the time of writing; procs that grant extra attacks (including Windfury, Hand of Justice, Ironfoe, Sword Specialization) can trigger procs off of the extra attack, including another extra attack proc. This is planned to be changed such that extra attacks do not run the proc trigger checks. This currently happens because too much of the program branch flow is used for both extra attacks and regular auto attacks.
+* Procs cannot trigger other procs. From v0.1-alpha-3 and forward extra attacks granted by procs (Windfury, Hand of Justice, etc.) do not run proc checks.
 * Mainhand and offhand have equal chance to trigger procs. For trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
 
 ## Extra attack procs
 
-* Can proc recursively (planned to be changed).
-* Can proc other procs (planned to be changed).
+* Cannot proc recursively (from v0.1-alpha-3 and forward).
+* Cannot proc other procs (from v0.1-alpha-3 and forward).
 * Rolls on the entire hit table: can miss/dodge/parry/block/block crit/glance/hit/crit.
 * Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: Although resetting the swing-timer on extra attack procs seem to be vanilla-like, I feel fairly confident this is not actually going to be the case in Classic because extra attack procs in retail WoW do not reset the swing timer. The only way I see this is still in the game is if the resetting is part of the actual spell data for extra attack procs. The implementation that they happen to get with merged spell data and Legion client is likely to be the mechanic we end up with (this is true for many less obvious mechanics).***
 
