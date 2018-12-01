@@ -13,8 +13,8 @@ Implemented as:
 
 # Chance-on-hit Procs
 
-* Cannot proc recursively (a proc cannot *directly* trigger itself), e.g. the Nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
-* Procs cannot trigger other procs. From v0.1-alpha-3 and forward extra attacks granted by procs (Windfury, Hand of Justice, etc.) do not run proc checks.
+* Cannot proc recursively, e.g. the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
+* Procs cannot trigger other procs. From v0.1-alpha-3 and forward extra attacks granted by procs (Windfury, Hand of Justice, etc.) also do not run proc checks.
 * Mainhand and offhand have equal chance to trigger procs. For trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
 
 ## Extra attack procs
