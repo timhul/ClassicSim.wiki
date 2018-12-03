@@ -6,8 +6,9 @@ The following is a rough roadmap of the upcoming *major* releases and its expect
 * (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
 * (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
 * (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
+* (**_Released in v0.1-alpha-3 181201_**) Basic support for Rogue (talent trees with generic or placeholder talents, some spells, Combat Dagger rotation)
+* Basic support for Hunter (talent trees with generic or placeholder talents, some spells, MM rotation)
 * No spell rank hardcoding
-* Basic support for Rogue & Hunter (talent trees with generic or placeholder talents, some spells, Combat Dagger + MM rotations).
 
 # v0.2
 
