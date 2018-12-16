@@ -6,7 +6,7 @@ The following is a rough roadmap of the upcoming *major* releases and its expect
 * (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
 * (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
 * (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
-* Spells dealing schools other than Physical rolls on spell tables
+* (**_Released in v0.1-alpha-4 181216_**) Spells dealing schools other than Physical rolls on spell tables
 * Full support for Rogue
 
 # v0.2
