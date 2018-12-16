@@ -6,24 +6,21 @@ The following is a rough roadmap of the upcoming *major* releases and its expect
 * (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
 * (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
 * (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
-* (**_Released in v0.1-alpha-3 181201_**) Basic support for Rogue (talent trees with generic or placeholder talents, some spells, Combat Dagger rotation)
-* Basic support for Hunter (talent trees with generic or placeholder talents, some spells, MM rotation)
-* No spell rank hardcoding
+* Spells dealing schools other than Physical rolls on spell tables
+* Full support for Rogue
 
 # v0.2
 
-* Full support for Rogue & Hunter
-* Basic support for Retribution Paladin & Enhancement Shaman (talent trees with generic or placeholder talents, some spells, rotation for one spec).
+* Full support for Hunter
 * Rotation and internal engine statistics
-* Possible to use downranked spells in rotation
 * View rotation in application
 * No L60 hardcoding
-* Spells dealing schools other than Physical rolls on spell tables.
 
 # v0.3
 
 * Full support for Retribution Paladin & Enhancement Shaman
-* Basic support for Feral Druid (talent trees with generic or placeholder talents, some spells, rotation for one spec).
+* No spell rank hardcoding
+* Possible to use downranked spells in rotation
 * Possible to edit rotation in application
 
 # v0.4
