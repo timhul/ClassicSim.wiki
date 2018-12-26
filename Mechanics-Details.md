@@ -49,6 +49,24 @@ Then the following occurs if an increased attack speed effect is gained:
 * 7.0 Auto-attack HIT, next attack at 9.0
 * etc.
 
+# Spell tables
 
+The implementation of spells dealing damage in schools other than physical uses a two-roll system.
 
+1. Roll to hit based on delta between target level and player level, adjusted by spell hit talents / equipment.
+2. If miss do not continue.
+3. If full resist do not continue.
+3. Roll crit.
+
+This implies that spells has to hit before they can crit, unlike abilities rolling on the physical ability table (which uses a one-roll system).
+
+The hit-check in (1) cannot be reduced below 1% and cannot exceed 39% (as returned by `get_spell_miss_chance_from_lvl_diff` in Mechanics/Mechanics.cpp). Example: a lvl 60 player vs a 63 target suffers a 17% miss chance, 16% of which can be mitigated via talents / equipment.
+
+The full resist check in (3) does not trigger any spell hit effects if the spell is indeed fully resisted. Or more truthfully, they *should not* trigger spell hit effects, but because this is implemented on a per spell basis it has to be tested individually to make sure there are no inconsistencies.
+
+Regarding (4): because crits are rolled on the subset of attack attempts that actually land and deal damage the percentage of crits per spell will always seem (and is) lower than the character sheet spell crit.
+
+## Partial resist table
+
+The roll for determining partial resists uses a table that is based on the target's resistance to the specific magic school. The implemented table should (barring any bugs) implement a behavior identical to the table given in [this link for a private server implementation](http://vanillagaming.org/forum/index.php?topic=15951.0). The implementation is found in [Mechanics.cpp](https://github.com/timhul/ClassicSim/blob/master/Mechanics/Mechanics.cpp), and in particular the `get_partial_N_chance` where N is 25, 50, 75, and `get_full_resist_chance` for full resists.
 
