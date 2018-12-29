@@ -41,7 +41,7 @@ Here is a list of previous completed releases and their scope.
 
 # v0.1 (delta from v0.1-alpha-1)
 
-**_The scope of this release was completed and released 181229_**
+**_The scope of this release was completed and released 181229 (211 commits to master since the introductory release)._**
 
 * (**_Released in v0.1-alpha-2 181108_**) Full sim
 * (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
