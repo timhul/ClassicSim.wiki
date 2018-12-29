@@ -4,7 +4,7 @@ This is the Wiki page for a tool called "ClassicSim", a simulator for World of W
 
 # Release Roadmap
 
-Check the [[Release Roadmap|https://github.com/timhul/ClassicSim/wiki/Release-Roadmap]] for information regarding the scope of each major release. Alpha releases are released about every 2 weeks in between full releases. See README.md for release notes for both previous releases and the next release, including alpha releases.
+Check the [[Release Roadmap|https://github.com/timhul/ClassicSim/wiki/Release-Roadmap]] for information regarding the scope of each release. Alpha releases are released about every 2 weeks in between minor/major releases. See README.md for release notes for both previous releases and the next release, including alpha releases.
 
 # Mechanics Details
 
