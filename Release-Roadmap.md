@@ -1,20 +1,12 @@
 The following is a rough roadmap of the upcoming *major* releases and its expected content. This page defines the scope of a release which is used to decide when a major release is complete (i.e. non-alpha release). Note that the further away releases are, the more likely release scope is changed.
 
-# v0.1 (delta from v0.1-alpha-1)
-
-* (**_Released in v0.1-alpha-2 181108_**) Full sim
-* (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
-* (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
-* (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
-* (**_Released in v0.1-alpha-4 181216_**) Spells dealing schools other than Physical rolls on spell tables
-* Full support for Rogue
-
 # v0.2
 
 * Full support for Hunter
+* Set bonuses
+* No L60 hardcoding
 * Rotation and internal engine statistics
 * View rotation in application
-* No L60 hardcoding
 
 # v0.3
 
@@ -42,3 +34,18 @@ The following is a rough roadmap of the upcoming *major* releases and its expect
 
 * Healing, but in essentially spreadsheet form rather than simulation (breakdown of healing spells with ranks, mana efficiency, time to oom, etc.)
 * Holy Paladin, Holy/Disc Priest, Restoration Druid, Restoration Shaman
+
+# Finished releases
+
+Here is a list of previous completed releases and their scope.
+
+# v0.1 (delta from v0.1-alpha-1)
+
+**_The scope of this release was completed and released 181229_**
+
+* (**_Released in v0.1-alpha-2 181108_**) Full sim
+* (**_Released in v0.1-alpha-2 181108_**) Stat weight and debuff statistics
+* (**_Released in v0.1-alpha-2 181108_**) Full support for single-target Arms/Fury (Rend + Imp Rend, Anger Management, 2k AP Bloodthirst priority over Execute)
+* (**_Released in v0.1-alpha-2 181108_**) Use-trinkets
+* (**_Released in v0.1-alpha-4 181216_**) Spells dealing schools other than Physical rolls on spell tables
+* (**_Released in v0.1 181229_**) Full support for Rogue
