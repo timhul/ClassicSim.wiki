@@ -1,6 +1,6 @@
 The following is a rough roadmap of the upcoming *major* releases and its expected content. This page defines the scope of a release which is used to decide when a major release is complete (i.e. non-alpha release). Note that the further away releases are, the more likely release scope is changed.
 
-# v0.2
+# v0.2 (in progress)
 
 * Full support for Hunter
 * Set bonuses
