@@ -1,9 +1,9 @@
 The following is a rough roadmap of the upcoming releases and their expected content. This page defines the scope of each minor release. Note that the further away releases are, the more likely release scope is changed.
 
-# v0.2 (in progress)
+# v0.2
 
+* (**_Released in v0.2-alpha-1 190120_**) Set bonuses
 * Full support for Hunter
-* Set bonuses
 * No L60 hardcoding
 * Rotation and internal engine statistics
 * View rotation in application
