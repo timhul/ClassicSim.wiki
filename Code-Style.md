@@ -63,6 +63,8 @@ Example "MyClass.cpp" (unrelated to the previous example):
 
 ## Class members
 
+Variable names shall be lower-case and use underscore as separator. Prefer clarity over initialisms/dropping vowels, e.g. `hdr_f` is "bad", `header_file` is "good".
+
 `this` shall be used over prefixes/suffixes like `m_<variable>`, `_<variable`, `<variable>_` or other such variations. Duplicate names for arguments and members is OK; use `this` to ambiguate between the two when necessary. The exception to this rule is if `this` is not sufficient to resolve the difference (constructor initialization using arguments of types that would require a deep copy).
 
 Example "MyClass.h":
