@@ -87,3 +87,7 @@ Example usage of `this` in "MyClass.cpp":
 ## General variable names
 
 Variable names shall be lower-case and use underscore as separator. Prefer clarity over initialisms/dropping vowels, e.g. `hdr_f` is "bad", `header_file` is "good".
+
+## Function arguments
+
+Function arguments shall use empty parenthesis if the function has no arguments, e.g. `void foo(void)` is "bad", `void foo()` is "good".
