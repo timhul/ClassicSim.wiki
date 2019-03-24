@@ -3,26 +3,26 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # v0.2
 
 * (**_Released in v0.2-alpha-1 190120_**) Set bonuses
-* Full support for Hunter
+* Support for Hunter
 * No L60 hardcoding
 * Rotation and internal engine statistics
 * View rotation in application
 
 # v0.3
 
-* Full support for Retribution Paladin & Enhancement Shaman
+* Support for Retribution Paladin & Enhancement Shaman
 * No spell rank hardcoding
 * Possible to use downranked spells in rotation
 * Possible to edit rotation in application
 
 # v0.4
 
-* Full support for Feral Druid
-* Full support for Mage & Warlock
+* Support for Feral Druid
+* Support for Mage & Warlock
 
 # v0.5
 
-* Full support for Shadow/Disc Priest, Elemental Shaman, Balance Druid
+* Support for Shadow/Disc Priest, Elemental Shaman, Balance Druid
 
 # v0.6
 
