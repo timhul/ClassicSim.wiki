@@ -3,7 +3,7 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # v0.2
 
 * (**_Released in v0.2-alpha-1 190120_**) Set bonuses
-* Support for Hunter
+* (**_Release in v0.2-alpha-2 190324_**) Support for Hunter
 * No L60 hardcoding
 * Rotation and internal engine statistics
 * View rotation in application
