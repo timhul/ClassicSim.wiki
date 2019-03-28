@@ -4,9 +4,9 @@ The following is a rough roadmap of the upcoming releases and their expected con
 
 * (**_Released in v0.2-alpha-1 190120_**) Set bonuses
 * (**_Released in v0.2-alpha-2 190324_**) Support for Hunter
-* No L60 hardcoding
 * Rotation and internal engine statistics
 * View rotation in application
+* Possible to run pre-combat actions via rotation
 
 # v0.3
 
@@ -19,6 +19,7 @@ The following is a rough roadmap of the upcoming releases and their expected con
 
 * Support for Feral Druid
 * Support for Mage & Warlock
+* No L60 hardcoding
 
 # v0.5
 
