@@ -1,13 +1,5 @@
 The following is a rough roadmap of the upcoming releases and their expected content. This page defines the scope of each minor release. Note that the further away releases are, the more likely release scope is changed.
 
-# v0.2
-
-* (**_Released in v0.2-alpha-1 190120_**) Set bonuses
-* (**_Released in v0.2-alpha-2 190324_**) Support for Hunter
-* Rotation and internal engine statistics
-* View rotation in application
-* Possible to run pre-combat actions via rotation
-
 # v0.3
 
 * Support for Retribution Paladin & Enhancement Shaman
@@ -39,6 +31,16 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # Finished releases
 
 Here is a list of previous completed releases and their scope.
+
+# v0.2 (delta from v0.1)
+
+**_The scope of this release was completed and released 190422 (317 commits to master since v0.1 release)._**
+
+* (**_Released in v0.2-alpha-1 190120_**) Set bonuses
+* (**_Released in v0.2-alpha-2 190324_**) Support for Hunter
+* (**_Released in v0.2 190422_**) Rotation and internal engine statistics
+* (**_Released in v0.2 190422_**) View rotation in application
+* (**_Released in v0.2 190422_**) Possible to run pre-combat actions via rotation
 
 # v0.1 (delta from v0.1-alpha-1)
 
