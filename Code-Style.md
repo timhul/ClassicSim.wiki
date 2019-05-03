@@ -18,6 +18,8 @@ Note that only a few files have to contain both QML interface and C++ interface 
 
 Function arguments shall use empty parenthesis if the function has no arguments, e.g. `void foo(void)` is "bad", `void foo()` is "good".
 
+Pointer and reference notations (*/&) shall be placed next to the type, not the variable name. E.g. `void foo(int* pointer)` is "good", `void foo(int *pointer)` is "bad".
+
 ### Class methods
 
 No distinction is made (style-wise) between free functions and class methods.
@@ -29,6 +31,10 @@ This section contains the expected style for variables.
 ### General variable names
 
 Variable names shall be lower-case and use underscore as separator. Prefer clarity over initialisms/dropping vowels, e.g. `hdr_f` is "bad", `header_file` is "good".
+
+### Pointer/reference notation
+
+Pointer and reference notations (*/&) shall be placed next to the type, not the variable name. E.g. `void foo(int* pointer)` is "good", `void foo(int *pointer)` is "bad".
 
 ### Class members
 
