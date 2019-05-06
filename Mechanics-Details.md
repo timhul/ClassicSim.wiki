@@ -20,8 +20,8 @@ Implemented as:
 ## Extra attack procs
 
 * Cannot proc recursively.
-* Cannot trigger itself even if available from multiple sources (e.g. Extra Attack from Windfury cannot proc Hand of Justice, and vice versa). This is an implementation detail from the previous point ("Cannot proc recursively") that may be incorrect but will be resolved if necessary as the data becomes available. 
-* Can trigger other procs (e.g. Fiery Weapon), assuming the proc has not already occurred in that proc "session".
+* Can trigger extra attacks from other sources (e.g. extra attack from Windfury Totem can trigger Hand of Justice, and vice versa), assuming the proc has not already succeeded in that proc "session". 
+* Can trigger other procs (e.g. Fiery Weapon), assuming the proc has not already succeeded in that proc "session".
 * Rolls on the entire hit table: can miss/dodge/parry/block/block crit/glance/hit/crit.
 * Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.***
 
