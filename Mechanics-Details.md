@@ -9,24 +9,25 @@ Missing a mechanic that you would like clarification on? Contact me or open an i
 Implemented as:
 
 * Stacking 10% chance, starting at 0% at (tlvl - clvl) <= -1 (e.g. clvl 60 vs 59 mobs) to 40% at (tlvl - clvl) >= 3  (e.g. clvl 60 vs 63 mobs)
-* Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: I have seen multiple different implementations on priv servers (e.g. non-linear, capped at 315 instead of 310, etc.), but the vanilla implementation seem to be purely linear from 300-310, after which only crit/hit/parry/dodge is improved by increasing weapon skill. This mechanic will not be implemented differently until Classic is released and gives us the factual answer.***
+* Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer, however a setting may be provided to allow the user to use a non-linear 315 formula instead.***
 
 # Chance-on-hit Procs
 
 * Cannot proc recursively, e.g. the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
-* Procs cannot trigger other procs. From v0.1-alpha-3 and forward extra attacks granted by procs (Windfury, Hand of Justice, etc.) also do not run proc checks.
+* Certain procs *can* trigger other procs (extra attacks from e.g. Windfury Totem / Hand of Justice, Seal of Command), however during a single proc "session" all active procs can only proc once in total. Example: Assume 3 procs are active; Fiery Weapon, Extra Attack, Seal of Command. A possible proc check would be: "Mainhand procs Fiery Weapon, Extra Attack, but not Seal of Command. Extra Attack procs Seal of Command, while Fiery Weapon and Extra Attack (itself) are ignored because they have already procced that session. Seal of Command cannot proc anything because all active procs have already procced that session.".
 * Mainhand and offhand have equal chance to trigger procs. For trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
 
 ## Extra attack procs
 
-* Cannot proc recursively (from v0.1-alpha-3 and forward).
-* Cannot proc other procs (from v0.1-alpha-3 and forward).
+* Cannot proc recursively.
+* Cannot trigger itself even if available from multiple sources (e.g. Extra Attack from Windfury cannot proc Hand of Justice, and vice versa). This is an implementation detail from the previous point ("Cannot proc recursively") that may be incorrect but will be resolved if necessary as the data becomes available. 
+* Can trigger other procs (e.g. Fiery Weapon), assuming the proc has not already occurred in that proc "session".
 * Rolls on the entire hit table: can miss/dodge/parry/block/block crit/glance/hit/crit.
-* Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: Although resetting the swing-timer on extra attack procs seem to be vanilla-like, I feel fairly confident this is not actually going to be the case in Classic because extra attack procs in retail WoW do not reset the swing timer. The only way I see this is still in the game is if the resetting is part of the actual spell data for extra attack procs. The implementation that they happen to get with merged spell data and Legion client is likely to be the mechanic we end up with (this is true for many less obvious mechanics).***
+* Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.***
 
 # Attack speed effects
 
-Implemented as immediate effects; increased attack speed effects immediately updates the swing timer and the next attack. When lost, the attack speed immediately delays the next swing.  ***This mechanic is up for debate as it does not seem to be vanilla-like. Although the chosen implementation is more precise, it seems the actual mechanic in place during vanilla updated the swing-timer on the next attack.***
+Implemented as immediate effects; increased attack speed effects immediately updates the swing timer and the next attack. When lost, the attack speed immediately delays the next swing.  ***Note: this implementation will likely have to change as data become available. Although the chosen implementation is more precise, it seems the actual mechanic in place during vanilla updated the swing-timer on the next attack.***
 
 ## Example of gaining and losing an attack speed buff
 
