@@ -14,7 +14,7 @@ Implemented as:
 # Chance-on-hit Procs
 
 * Cannot proc recursively, e.g. the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
-* Certain procs *can* trigger other procs (extra attacks from e.g. Windfury Totem / Hand of Justice, Seal of Command), however during a single proc "session" all active procs can only proc once in total. Example: Assume 3 procs are active; Fiery Weapon, Extra Attack, Seal of Command. A possible proc check would be: "Mainhand procs Fiery Weapon, Extra Attack, but not Seal of Command. Extra Attack procs Seal of Command, while Fiery Weapon and Extra Attack (itself) are ignored because they have already procced that session. Seal of Command cannot proc anything because all active procs have already procced that session.".
+* Certain procs *can* trigger other procs (extra attacks from e.g. Windfury Totem / Hand of Justice, Seal of Command), however during a single proc "session" all active procs can only proc once in total. Example: Assume 3 procs are active; Fiery Weapon, Extra Attack, Misplaced Servo Arm. A possible proc check would be: "Mainhand procs Fiery Weapon, Extra Attack, but not Misplaced Servo Arm. Extra Attack procs Misplaced Servo Arm, while Fiery Weapon and Extra Attack (itself) are ignored because they have already procced that session.".
 * Mainhand and offhand have equal chance to trigger procs. For trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
 
 ## Extra attack procs
@@ -24,6 +24,12 @@ Implemented as:
 * Can trigger other procs (e.g. Fiery Weapon), assuming the proc has not already succeeded in that proc "session".
 * Rolls on the entire hit table: can miss/dodge/parry/block/block crit/glance/hit/crit.
 * Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.***
+
+## Seal of Command proc
+
+* Cannot proc recursively.
+* The actual hit and subsequent proc check is delayed by 0.5 seconds. This allows the proc check to roll every applicable proc, regardless if they procced during the initial event that procced the Seal of Command effect. Note that Seal of Command cannot proc itself either directly nor indirectly via a triggered Extra Attack during this proc check.
+* While the proc "is in the air" during that 0.5 second delay Seal of Command cannot proc again.
 
 # Attack speed effects
 
