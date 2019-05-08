@@ -1,8 +1,8 @@
 # Explanation
 
-This page specifies how certain mechanics are implemented. **We make no claims this is how Classic, Vanilla, or any private server worked/will work. We make this available to be transparent about how fundamental mechanics are modeled that are essential for the correctness of the tool.** By providing this transparency the goal is that theorycrafters and domain experts can contribute without needing to understand the code. This page is aimed to always be up-to-date. If you find discrepancies in this page from how the actual code works, then contact me or open an issue.
+This page specifies how certain mechanics are implemented. **We make no claims this is how Classic, Vanilla, or any private server worked/will work. We make this available to be transparent about how fundamental mechanics are modeled that are essential for the correctness of the tool.** By providing this transparency the goal is that theorycrafters and domain experts can contribute without needing to understand the code. This page is aimed to always be up-to-date. If you find discrepancies in this page from how the actual code works, then consider opening an issue.
 
-Missing a mechanic that you would like clarification on? Contact me or open an issue.
+Missing a mechanic that you would like clarification on? Consider opening an issue.
 
 # Glancing Blows
 
