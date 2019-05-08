@@ -1,6 +1,6 @@
 # Explanation
 
-This page specifies how certain mechanics are implemented. If you disagree that is how the mechanic should function because X server implemented it differently it is unlikely to be changed until Classic is actually released. If this page states something else that is not actually the case in the code then feel free to contact me or open an issue.
+This page specifies how certain mechanics are implemented. **We make no claims this is how Classic, Vanilla, or any private server worked/will work. We make this available to be transparent about how fundamental mechanics are modeled that are essential for the correctness of the tool.** By providing this transparency the goal is that theorycrafters and domain experts can contribute without needing to understand the code. This page is aimed to always be up-to-date. If you find discrepancies in this page from how the actual code works, then contact me or open an issue.
 
 Missing a mechanic that you would like clarification on? Contact me or open an issue.
 
@@ -9,7 +9,7 @@ Missing a mechanic that you would like clarification on? Contact me or open an i
 Implemented as:
 
 * Stacking 10% chance, starting at 0% at (tlvl - clvl) <= -1 (e.g. clvl 60 vs 59 mobs) to 40% at (tlvl - clvl) >= 3  (e.g. clvl 60 vs 63 mobs)
-* Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer, however a setting may be provided to allow the user to use a non-linear 315 formula instead.***
+* Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer, however a setting may be provided to allow the user to use a non-linear 315 formula instead. This setting is currently not available.***
 
 # Chance-on-hit Effects
 
@@ -80,9 +80,35 @@ Note: current implementation likely incorrect if classic is vanilla-like. On ret
 
 ## Seal of Command proc
 
-* Cannot proc recursively.
-* The actual hit and subsequent proc check is delayed by 0.5 seconds. This allows the proc check to roll every applicable proc, regardless if they procced during the initial event that procced the Seal of Command effect. Note that Seal of Command cannot proc itself either directly nor indirectly via a triggered Extra Attack during this proc check.
-* While the proc "is in the air" during that 0.5 second delay Seal of Command cannot proc again.
+**1. The damage hit is delayed by 0.5 seconds after its initial proc.**
+
+Unlike the regular extra attack effects the Seal of Command proc check that determines whether Seal of Command was triggered or not is decoupled from the damage hit and its subsequent proc check. The damage hit occurs 0.5 seconds after the event that triggered the Seal of Command proc.
+
+**2. During the 0.5 second delay window it is not possible to queue further Seal of Command procs.**
+
+Even if the user has a weapon with 100s attack speed and 10000000000000% increased attack speed, Seal of Command will never occur more often than every 0.5 seconds.
+
+**3. Cannot proc recursively.**
+
+According to Chance-on-hit Effects(1) the initial Seal of Command proc may not proc itself. Further, according to (2) multiple Seal of Command procs "in the air" is not possible. Further, when the actual damage hit occurs after the 0.5 second delay, Seal of Command is "pre-triggered" so it is excluded from the proc check.
+
+**4. Can trigger all procs except itself.**
+
+Since the damage hit and subsequent proc check is decoupled with a 0.5 second delay from what originally triggered Seal of Command all procs are available to be triggered again (except itself, see (3) regarding pre-triggering the proc).
+
+Example:
+Assume the following procs are available: Extra Attack, Fiery Weapon, Seal of Command.
+
+A possible proc check would be
+```
+Mainhand attack triggers Extra Attack, Seal of Command, but not Fiery Weapon.
+Extra attack triggers Fiery Weapon, but ignores itself and Seal of Command as they have triggered already.
+
+0.5 seconds later:
+
+Seal of Command triggers Extra Attack, Fiery Weapon.
+Extra Attack cannot trigger anything as Seal of Command has been pre-triggered, and Fiery Weapon already triggered.
+```
 
 # Attack speed effects
 
