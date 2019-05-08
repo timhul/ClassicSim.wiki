@@ -74,7 +74,7 @@ Extra attacks can miss/dodge/parry/block/block crit/glance/hit/crit.
 
 Extra attacks do provide rage, renew seals, and other such effects that regular auto attacks have.
 
-**6. Mainhand swing-timer is *not* reset either from procs triggered by mainhand effects nor from offhand effects.**
+**7. Mainhand swing-timer is *not* reset either from procs triggered by mainhand effects nor from offhand effects.**
 
 Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.
 
