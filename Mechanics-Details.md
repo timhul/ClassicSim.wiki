@@ -11,19 +11,72 @@ Implemented as:
 * Stacking 10% chance, starting at 0% at (tlvl - clvl) <= -1 (e.g. clvl 60 vs 59 mobs) to 40% at (tlvl - clvl) >= 3  (e.g. clvl 60 vs 63 mobs)
 * Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer, however a setting may be provided to allow the user to use a non-linear 315 formula instead.***
 
-# Chance-on-hit Procs
+# Chance-on-hit Effects
 
-* Cannot proc recursively, e.g. the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc again.
-* Certain procs *can* trigger other procs (extra attacks from e.g. Windfury Totem / Hand of Justice, Seal of Command), however during a single proc "session" all active procs can only proc once in total. Example: Assume 3 procs are active; Fiery Weapon, Extra Attack, Misplaced Servo Arm. A possible proc check would be: "Mainhand procs Fiery Weapon, Extra Attack, but not Misplaced Servo Arm. Extra Attack procs Misplaced Servo Arm, while Fiery Weapon and Extra Attack (itself) are ignored because they have already procced that session.".
-* Mainhand and offhand have equal chance to trigger procs. For trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
+The generic chance on hit effects are found on many items and can deal any school of damage (including physical). The current implementation of the chance-on-hit effects have the following implications:
+
+**1. Cannot proc recursively.**
+
+Example: the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc.
+
+**2. Certain procs *can* trigger other procs, but most procs cannot.**
+
+The following procs can trigger more procs:
+
+* Extra attacks from Windfury Totem, Hand of Justice, Ironfoe, etc.
+* Seal of Command (see Seal of Command section below for more details).
+
+**3. All procs are only allowed a single successful trigger during a proc check.**
+
+As noted in (2) certain procs can trigger other procs. There is a restriction however that during a single proc "session" all active procs can only be triggered once in total.
+
+Example:
+
+Assume 3 procs are active; Fiery Weapon, Extra Attack, Misplaced Servo Arm. A possible proc check would be: 
+
+```
+Mainhand procs Fiery Weapon, Extra Attack, but not Misplaced Servo Arm.
+
+Extra Attack procs Misplaced Servo Arm.
+Fiery Weapon and Extra Attack (itself) are ignored because they have already procced that session.
+```
+
+**4. Mainhand and offhand have equal chance to trigger procs.**
+
+While probably true in general for weapon procs there are reports that for trinket procs this seem to not necessarily be the case. This is planned to be investigated further to find out if offhand proc rates should be less than its mainhand equivalent.
 
 ## Extra attack procs
 
-* Cannot proc recursively.
-* Can trigger extra attacks from other sources (e.g. extra attack from Windfury Totem can trigger Hand of Justice, and vice versa), assuming the proc has not already succeeded in that proc "session". 
-* Can trigger other procs (e.g. Fiery Weapon), assuming the proc has not already succeeded in that proc "session".
-* Rolls on the entire hit table: can miss/dodge/parry/block/block crit/glance/hit/crit.
-* Mainhand swing-timer is ***not*** reset either from procs triggered by mainhand effects nor from offhand effects. ***Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.***
+Extra attack procs were infamous during vanilla for the propensity of one-shotting mobs due to recursive effects. The implementation of extra attack procs is difficult to model since it is difficult to know what the exact behavior should be, and in particular its interaction with other procs. The extra attack effects follow the same rules as the general chance-on-hit procs described above. Thus the current implementation has the following implications:
+
+**1. Cannot proc recursively.**
+
+An extra attack from Hand of Justice cannot trigger another extra attack from Hand of Justice.
+
+**2. Can trigger extra attacks from other sources.**
+
+An extra attack from Windfury Totem can trigger Hand of Justice, and vice versa.
+
+**3. Cannot indirectly trigger itself via other sources.**
+
+Example: Windfury Totem *cannot* trigger a Hand of Justice attack that then triggers Windfury Totem, and vice versa.
+
+**4. Can trigger other procs.**
+
+An extra attack can trigger e.g. Fiery Weapon, assuming the proc has not already succeeded during that proc "session" (see Chance-on-hit Effects above).
+
+
+**5. Rolls on the entire hit table.**
+
+Extra attacks can miss/dodge/parry/block/block crit/glance/hit/crit.
+
+**6. Provides Rage and renews seals.**
+
+Extra attacks do provide rage, renew seals, and other such effects that regular auto attacks have.
+
+**6. Mainhand swing-timer is *not* reset either from procs triggered by mainhand effects nor from offhand effects.**
+
+Note: current implementation likely incorrect if classic is vanilla-like. On retail, however, extra attack effects do not reset the mainhand swing timer.
 
 ## Seal of Command proc
 
