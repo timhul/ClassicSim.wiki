@@ -6,10 +6,23 @@ Missing a mechanic that you would like clarification on? Consider opening an iss
 
 # Glancing Blows
 
-Implemented as:
+## Chance of Glancing Blow
 
-* Stacking 10% chance, starting at 0% at (tlvl - clvl) <= -1 (e.g. clvl 60 vs 59 mobs) to 40% at (tlvl - clvl) >= 3  (e.g. clvl 60 vs 63 mobs)
-* Damage reduction is modeled as a linear increase from 70% damage dealt at minimum ((t_defense - c_wpnskill) >= 15, or in other words 300 wpn skill vs a 63 mob suffers maximum reduction). Each weapon skill point between (t_defense - c_wpnskill) < 15) and (t_defense - c_wpnskill) > 5) grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at 310 weapon skill assuming t_defense = 315 (tlvl 63). ***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer, however a setting may be provided to allow the user to use a non-linear 315 formula instead. This setting is currently not available.***
+Implemented as a stacking 10% chance, starting at 0% at `(tlvl - plvl) <= -1`, to 40% at `(tlvl - plvl) >= 3`. 
+
+Example: player level 60 vs 59 target has a 0% chance for a glancing blow, and vs 63 target player level 60 has a 40% chance for a glancing blow.
+
+Note that Auto-Shot cannot glance.
+
+## Weapon Skill Impact
+
+The damage penalty of a glancing blow is modeled as a linear increase from 70% damage dealt when `t_defense - p_wpn_skill >= 15`. Each weapon skill point between `t_defense - p_wpn_skill) < 15` and `t_defense - p_wpn_skill) > 5` grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at `t_defense - p_wpn_skill <= 5`.
+
+Example: 
+
+A level 60 player with 310 weapon skill vs a level 63 target has 0% damage reduction from glancing blows.
+
+***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer (unless some clear historical evidence is provided), however a setting may be provided to allow the user to use a non-linear 315 formula instead. This setting is currently not available.***
 
 # Chance-on-hit Effects
 
@@ -17,7 +30,7 @@ The generic chance on hit effects are found on many items and can deal any schoo
 
 **1. Cannot proc recursively.**
 
-Example: the nature damage proc on Misplaced Servo Arm cannot proc the nature damage proc.
+Example: the nature damage proc on Misplaced Servo Arm cannot trigger the nature damage proc.
 
 **2. Certain procs *can* trigger other procs, but most procs cannot.**
 
@@ -59,12 +72,11 @@ An extra attack from Windfury Totem can trigger Hand of Justice, and vice versa.
 
 **3. Cannot indirectly trigger itself via other sources.**
 
-Example: Windfury Totem *cannot* trigger a Hand of Justice attack that then triggers Windfury Totem, and vice versa.
+Windfury Totem *cannot* trigger a Hand of Justice attack that then triggers Windfury Totem, and vice versa.
 
 **4. Can trigger other procs.**
 
 An extra attack can trigger e.g. Fiery Weapon, assuming the proc has not already succeeded during that proc "session" (see Chance-on-hit Effects above).
-
 
 **5. Rolls on the entire hit table.**
 
