@@ -98,7 +98,7 @@ Unlike the regular extra attack effects the Seal of Command proc check that dete
 
 **2. During the 0.5 second delay window it is not possible to queue further Seal of Command procs.**
 
-Even if the user has a weapon with 100s attack speed and 10000000000000% increased attack speed, Seal of Command will never occur more often than every 0.5 seconds.
+Even if the user has a weapon with 10s attack speed (yielding >100% proc rate on SoC) and 10000000000000% increased attack speed, Seal of Command will never occur more often than every 0.5 seconds.
 
 **3. Cannot proc recursively.**
 
