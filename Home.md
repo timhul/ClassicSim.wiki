@@ -12,7 +12,7 @@ Check the [[Mechanics Details|https://github.com/timhul/ClassicSim/wiki/Mechanic
 
 # Development environment
 
-* Windows 7 or 10 is recommended
+* Windows 7 or 10 is recommended.
 * Qt Creator (latest release), with mingw 5.3.0 and Qt 5.11.0 to Qt 5.11.3. Qt 5.12.0+ does not seem to work (on Win 10 at least).
 * The QML/Assets directory has deliberately been omitted from the repository for licensing reasons (for now) since it contains Blizzard assets. If you are interested in contributing you will need this folder in order to be able to compile the project, contact me.
 
