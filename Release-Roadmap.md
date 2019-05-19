@@ -3,8 +3,8 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # v0.3
 
 * (**_Released in v0.3-alpha-1 190508_**) Support for Retribution Paladin
+* (**_Released in v0.3-alpha-2 190519_**) Possible to use downranked spells in rotation
 * Support for Enhancement Shaman
-* Possible to use downranked spells in rotation
 * Possible to edit rotation in application
 
 # v0.4
