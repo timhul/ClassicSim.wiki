@@ -18,7 +18,7 @@ Check the [[Mechanics Details|https://github.com/timhul/ClassicSim/wiki/Mechanic
 
 * Windows 7 or 10 is recommended, but Linux (at least Ubuntu) can be used as well.
 * Qt Creator (latest release), with mingw 5.3.0 and Qt 5.11.0 to Qt 5.11.3. Qt 5.12.0+ / mingw 5.7+ does not seem to work (on Win 10 at least).
-* Git LFS is used to distribute assets. The repository will not build properly unless the Git LFS files are checked out (install Git LFS with `git lfs install` and check out LFS files with `git lfs pull`).
+* Git LFS is used to distribute assets. The repository will not build properly unless the Git LFS files are checked out (install Git LFS with `git lfs install` and check out LFS files with `git lfs pull`). Note: expect the Git LFS download to take ~20 minutes+.
 
 For information regarding code style, see [[Code Style|https://github.com/timhul/ClassicSim/wiki/Code-style]]
 
