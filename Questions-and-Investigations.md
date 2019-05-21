@@ -25,3 +25,7 @@ This page aims to specify the outstanding questions and/or investigations that h
 
 * What is the spell power coefficient of the fire belching food?
 
+# Target
+
+* What are the bosses' armor and resistance values? 3000 to 3750? 0 holy resistance rest 70-150?
+
