@@ -16,9 +16,9 @@ Check the [[Mechanics Details|https://github.com/timhul/ClassicSim/wiki/Mechanic
 
 # Development environment
 
-* Windows 7 or 10 is recommended.
-* Qt Creator (latest release), with mingw 5.3.0 and Qt 5.11.0 to Qt 5.11.3. Qt 5.12.0+ does not seem to work (on Win 10 at least).
-* The QML/Assets directory has deliberately been omitted from the repository for licensing reasons since it contains Blizzard assets, and should either way be handled with Git LFS. There is an archive that contains the assets for the latest release found [[at classicsim.org|https://classicsim.org/dev]] that has to be extracted in \<repo-root\>/QML/.
+* Windows 7 or 10 is recommended, but Linux (at least Ubuntu) can be used as well.
+* Qt Creator (latest release), with mingw 5.3.0 and Qt 5.11.0 to Qt 5.11.3. Qt 5.12.0+ / mingw 5.7+ does not seem to work (on Win 10 at least).
+* Git LFS is used to distribute assets. The repository will not build properly unless the Git LFS files are checked out (install Git LFS with `git lfs install` and check out LFS files with `git lfs pull`).
 
 For information regarding code style, see [[Code Style|https://github.com/timhul/ClassicSim/wiki/Code-style]]
 
