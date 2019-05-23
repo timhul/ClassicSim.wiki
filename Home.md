@@ -17,7 +17,7 @@ Check the [[Mechanics Details|https://github.com/timhul/ClassicSim/wiki/Mechanic
 # Development environment
 
 * Windows 7 or 10 is recommended, but Linux (at least Ubuntu) can be used as well.
-* Qt Creator with `mingw 5.3.0` and `Qt 5.11.0 - Qt 5.11.3`. Note that `Qt 5.12.0+` / `mingw 5.7+` does not seem to work (on Win 10 x64 at least).
+* Qt Creator with `mingw 5.3.0` and `Qt 5.11.0 - Qt 5.11.3` (in Qt installer, make sure to include archived releases). Note that `Qt 5.12.0+` / `mingw 5.7+` does not seem to work (on Win 10 x64 at least).
 * Git LFS is used to distribute assets. The repository will not build properly unless the Git LFS files are checked out (install Git LFS with `git lfs install` and check out LFS files with `git lfs pull`). Note: expect the Git LFS download to take ~20 minutes+.
 * It is *highly* recommended to also checkout [[the dev tools for this repository|https://github.com/timhul/CSIMDevTools]] (otherwise be ready to copy-paste stuff!). Requires python 3.6+. Configure the paths in `copy_to_debug.py` to fit your environment and invoke the script (no extra args) once you have built the project. This script sets up and copies rotations and items to the debug directory. After doing this once you only need to run the script if you are changing rotations or items.
 
