@@ -6,7 +6,7 @@ Missing a mechanic that you would like clarification on? Consider opening an iss
 
 # Glancing Blows
 
-## Chance of Glancing Blow
+## Chance of Glancing Blow (**OUTDATED AS OF 2019-06-20**)
 
 Implemented as a stacking 10% chance, starting at 0% at `(tlvl - plvl) <= -1`, to 40% at `(tlvl - plvl) >= 3`. 
 
@@ -14,7 +14,7 @@ Example: player level 60 vs 59 target has a 0% chance for a glancing blow, and v
 
 Note that Auto-Shot cannot glance.
 
-## Weapon Skill Impact
+## Weapon Skill Impact (**OUTDATED AS OF 2019-06-20**)
 
 The damage penalty of a glancing blow is modeled as a linear increase from 70% damage dealt when `t_defense - p_wpn_skill >= 15`. Each weapon skill point between `t_defense - p_wpn_skill) < 15` and `t_defense - p_wpn_skill) > 5` grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at `t_defense - p_wpn_skill <= 5`.
 
