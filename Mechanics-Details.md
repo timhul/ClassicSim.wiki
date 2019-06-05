@@ -25,7 +25,7 @@ The penalty range averages to the following penalties where `t_defense - wpn_ski
 * 5 - 95%
 * 0 - 95%
 
-In other terms, the first +5 weapon skill points yield a significant boost to final the glancing blow damage. Between +5 to +10 the damage is slightly increased. After +10 there are no improvements in glancing blow damage.
+In other terms, the first +5 weapon skill points yield a significant boost to the final glancing blow damage. Between +5 to +10 the damage is slightly increased. After +10 there are no improvements in glancing blow damage.
 
 ### Max penalty
 
