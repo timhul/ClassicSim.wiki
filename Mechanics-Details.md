@@ -16,7 +16,7 @@ Note that Auto-Shot cannot glance.
 
 ## Weapon Skill Impact
 
-Glancing blows afflict a damage penalty on the affected melee swing. The penalty is rolled in a range of values, where the min and max of the range is dependent on target defense to weapon skill delta, as well as a level difference between target and player.
+Glancing blows afflict a damage penalty on the affected melee swing. The penalty is rolled in a range of values, where the min and max of the range is dependent on target defense to weapon skill delta.
 
 The penalty range averages to the following penalties where `t_defense - wpn_skill` is:
 
