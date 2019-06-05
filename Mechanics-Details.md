@@ -6,7 +6,7 @@ Missing a mechanic that you would like clarification on? Consider opening an iss
 
 # Glancing Blows
 
-## Chance of Glancing Blow (**OUTDATED AS OF 2019-06-02**)
+## Chance of Glancing Blow
 
 Implemented as a stacking 10% chance, starting at 0% at `(tlvl - plvl) <= -1`, to 40% at `(tlvl - plvl) >= 3`. 
 
@@ -14,15 +14,38 @@ Example: player level 60 vs 59 target has a 0% chance for a glancing blow, and v
 
 Note that Auto-Shot cannot glance.
 
-## Weapon Skill Impact (**OUTDATED AS OF 2019-06-02**)
+## Weapon Skill Impact
 
-The damage penalty of a glancing blow is modeled as a linear increase from 70% damage dealt when `t_defense - p_wpn_skill >= 15`. Each weapon skill point between `t_defense - p_wpn_skill) < 15` and `t_defense - p_wpn_skill) > 5` grants 3% additional increase to glancing blow damage, causing glancing blows to deal 100% damage at `t_defense - p_wpn_skill <= 5`.
+Glancing blows afflict a damage penalty on the affected melee swing. The penalty is rolled in a range of values, where the min and max of the range is dependent on target defense to weapon skill delta, as well as a level difference between target and player.
 
-Example: 
+The penalty range averages to the following penalties where `t_defense - wpn_skill` is:
 
-A level 60 player with 310 weapon skill vs a level 63 target has 0% damage reduction from glancing blows.
+* 15 - 65%
+* 10 - 85%
+* 5 - 95%
+* 0 - 95%
 
-***Note: Private server implementations have varied greatly (e.g. non-linear, capped at 315 instead of 310, etc.). This mechanic will not be implemented differently until Classic is released and gives us the factual answer (unless some clear historical evidence is provided), however a setting may be provided to allow the user to use a non-linear 315 formula instead. This setting is currently not available.***
+In other terms, the first +5 weapon skill points yield a significant boost to final the glancing blow damage. Between +5 to +10 the damage is slightly increased. After +10 there are no improvements in glancing blow damage.
+
+### Max penalty
+
+The minimum value in the range (thus the maximum penalty) is calculated in the following way:
+
+```
+1.3 - 0.05 * (t_defense - wpn_skill)
+```
+
+The value is also capped at 0.55 minimum, and 0.91 max.
+
+### Min penalty
+
+The maximum value in the range (thus the minimum penalty) is calculated in the following way:
+
+```
+1.2 - 0.03 * (t_defense - wpn_skill)
+```
+
+The value is also capped at 0.75 minimum, and 0.99 max.
 
 # Chance-on-hit Effects
 
