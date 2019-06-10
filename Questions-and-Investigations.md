@@ -4,11 +4,6 @@ This page aims to specify the outstanding questions and/or investigations that h
 
 **Listing all questions is a work in progress.**
 
-# Glancing Blows
-
-* What is the formula for weapon skill damage penalty?
-* Is there such a thing as "changing the hit formula" when within 10 weapon skill from your target?
-
 # Proc effects
 
 * Proc rates, proc rates, proc rates. If the proc rate isn't listed in the tooltip then its proc rate is in question.
@@ -19,13 +14,13 @@ This page aims to specify the outstanding questions and/or investigations that h
 
 # Spell resist
 
-* How does the target spell resist table actually work?
+* How does the target spell resist table actually work? Currently a table constructing a piecewise linear function is used.
 
 # Spells
 
-* What is the spell power coefficient of the fire belching food?
+* How is Seal of Righteousness damage calculated?
 
 # Target
 
-* What are the bosses' armor and resistance values? 3000 to 3750? 0 holy resistance rest 70-150?
+* What are typical boss armor and resistance values? 3000 to 3750? 0 holy resistance rest 70-150?
 
