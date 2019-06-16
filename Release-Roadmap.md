@@ -1,12 +1,5 @@
 The following is a rough roadmap of the upcoming releases and their expected content. This page defines the scope of each minor release. Note that the further away releases are, the more likely release scope is changed.
 
-# v0.3
-
-* (**_Released in v0.3-alpha-1 190508_**) Support for Retribution Paladin
-* (**_Released in v0.3-alpha-2 190519_**) Possible to use downranked spells in rotation
-* (**_Released in v0.3-alpha-3 190602_**) Support for Enhancement Shaman
-* Simulate an entire raid environment
-
 # v0.4
 
 * Support for Feral Druid
@@ -32,6 +25,13 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # Finished releases
 
 Here is a list of previous completed releases and their scope.
+
+# v0.3
+
+* (**_Released in v0.3-alpha-1 190508_**) Support for Retribution Paladin
+* (**_Released in v0.3-alpha-2 190519_**) Possible to use downranked spells in rotation
+* (**_Released in v0.3-alpha-3 190602_**) Support for Enhancement Shaman
+* (**_Released in v0.3 190616_**) Simulate an entire raid environment
 
 # v0.2 (delta from v0.1)
 
