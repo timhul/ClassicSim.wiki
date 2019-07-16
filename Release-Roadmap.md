@@ -2,8 +2,9 @@ The following is a rough roadmap of the upcoming releases and their expected con
 
 # v0.4
 
+* (**_Released in v0.4-alpha-1 190714_**) Support for Mage
 * Support for Feral Druid
-* Support for Mage & Warlock
+* Support for Warlock
 * No L60 hardcoding
 * Possible to edit rotation in application
 
