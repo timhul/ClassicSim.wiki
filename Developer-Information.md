@@ -17,6 +17,8 @@ This project uses [clang-format from LLVM](https://llvm.org/builds/) in order to
 
 Now clang-format can be run either by saving (if using the auto-format option described above), or via Tools -> Beautifier -> ClangFormat -> Format Current File.
 
+See the following [for more information regarding the Code Style](https://github.com/timhul/ClassicSim/wiki/Code-Style).
+
 # How to add images 
 
 When adding for example new items that has an icon that was previously not used by any other item the icon will likely not exist in the repository. This can be confirmed by using git-ls-files:
