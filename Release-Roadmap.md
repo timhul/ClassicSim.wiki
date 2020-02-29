@@ -3,7 +3,8 @@ The following is a rough roadmap of the upcoming releases and their expected con
 # v0.4
 
 * (**_Released in v0.4-alpha-1 190714_**) Support for Mage
-* Support for Druid, Warlock, Shadow Priest
+* (**_Released in v0.4-alpha-3 190714_**) Support for Druid
+* Warlock, Shadow Priest
 
 # v0.5
 
